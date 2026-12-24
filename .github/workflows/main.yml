@@ -1,0 +1,23 @@
+name: Depoly Latest Commit Build
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    concurrency:
+    group: depoly
+    cancel-in-progress: true
+
+    steps:
+    - name: checkout reposetiry
+      uses: actions/checkout@v6.1.0
+    - name: Install Node Modules
+      run: npm install
+    - name: Create Build
+      run: npm run build
+    - name: Deploy App
+      run: echo "Deployment Done"
